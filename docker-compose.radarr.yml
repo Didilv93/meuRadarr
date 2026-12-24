@@ -10,10 +10,11 @@ services:
       - TZ=Europe/London
     volumes:
       - /home/diego/radarr/config:/config
-      - /mnt/storage/diego/radarr/movies:/movies
-      - /mnt/storage/diego/radarr/series:/series
-      - /mnt/storage/diego/radarr/anime:/anime
-      - /mnt/storage/diego/radarr/downloads:/downloads
+      - /mnt/media:/data
+      - /mnt/media/movies:/movies
+      - /mnt/media/series:/series
+      - /mnt/media/anime:/anime
+      - /mnt/media/downloads:/downloads
     ports:
       - 7878:7878
     restart: unless-stopped

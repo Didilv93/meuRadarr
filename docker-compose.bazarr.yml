@@ -11,9 +11,10 @@ services:
       - TZ=Europe/London
     volumes:
       - /home/diego/bazarr/config:/config
-      - /mnt/storage/diego/radarr/movies:/movies
-      - /mnt/storage/diego/radarr/series:/series
-      - /mnt/storage/diego/radarr/anime:/anime
+      - /mnt/media:/data
+      - /mnt/media/movies:/movies
+      - /mnt/media/series:/series
+      - /mnt/media/anime:/anime
     ports:
       - 6767:6767
     restart: unless-stopped
