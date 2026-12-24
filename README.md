@@ -22,7 +22,7 @@ Gerencia a biblioteca de filmes e dispara downloads.
 - **Arquivo**: `docker-compose.radarr.yml`
 - **Porta**: 7878 → http://localhost:7878
 - **Config**: `/home/diego/radarr/config`
-- **Bibliotecas**: `/mnt/storage/diego/radarr/{movies,series,anime,downloads}`
+- **Bibliotecas**: `/mnt/media/{movies,series,anime,downloads}`
 
 ```
 docker compose -f docker-compose.radarr.yml up -d
@@ -36,7 +36,7 @@ Gerencia a biblioteca de séries e animes e dispara downloads.
 - **Arquivo**: `docker-compose.sonarr.yml`
 - **Porta**: 8989 → http://localhost:8989
 - **Config**: `/home/diego/sonarr/config`
-- **Bibliotecas**: `/mnt/storage/diego/radarr/{series,anime,downloads}` (as mesmas do Radarr)
+- **Bibliotecas**: `/mnt/media/{series,anime,downloads}` (as mesmas do Radarr)
 
 ```
 mkdir -p /home/diego/sonarr/config
@@ -52,7 +52,7 @@ Cliente de torrent usado pelo Radarr/Prowlarr para baixar os arquivos.
 - **WebUI**: 8080 → http://localhost:8080
 - **Porta de torrent**: 6881 (TCP/UDP)
 - **Config**: `/home/diego/qbittorrent/config`
-- **Downloads**: `/mnt/storage/diego/radarr/downloads` (mesma pasta do Radarr)
+- **Downloads**: `/mnt/media/downloads` (mesma pasta do Radarr)
 
 ```
 docker compose -f docker-compose.qbittorrent.yml up -d
@@ -238,7 +238,7 @@ dá pra mandar o arquivo direto sem precisar de SMB/FTP.
 **No servidor** (onde o filme está, ex: pasta do Radarr):
 
 ```
-tailscale file cp "/mnt/storage/diego/radarr/movies/Filme (2024)/Filme.mkv" nome-do-computador-pessoal:
+tailscale file cp "/mnt/media/movies/Filme (2024)/Filme.mkv" nome-do-computador-pessoal:
 ```
 
 Use o hostname do seu computador pessoal na tailnet — aparece em
