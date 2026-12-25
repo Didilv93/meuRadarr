@@ -11,10 +11,6 @@ services:
     volumes:
       - /home/diego/radarr/config:/config
       - /mnt/media:/data
-      - /mnt/media/movies:/movies
-      - /mnt/media/series:/series
-      - /mnt/media/anime:/anime
-      - /mnt/media/downloads:/downloads
     ports:
       - 7878:7878
     restart: unless-stopped

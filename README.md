@@ -22,7 +22,13 @@ Gerencia a biblioteca de filmes e dispara downloads.
 - **Arquivo**: `docker-compose.radarr.yml`
 - **Porta**: 7878 → http://localhost:7878
 - **Config**: `/home/diego/radarr/config`
-- **Bibliotecas**: `/mnt/media/{movies,series,anime,downloads}`
+- **Bibliotecas**: `/mnt/media` montado inteiro em `/data`; pastas raiz
+  `/data/movies`, `/data/series` e `/data/anime`
+- **Hardlinks**: bibliotecas e downloads precisam ficar no mesmo mount. Em mounts
+  separados o hardlink falha e cada importação vira uma cópia.
+- **Remote Path Mapping**: o qBittorrent informa `/downloads/`, que aqui é
+  `/data/downloads/`. O host do mapeamento tem que ser igual ao do cliente de
+  download. Vale também para o Sonarr.
 
 ```
 docker compose -f docker-compose.radarr.yml up -d
@@ -36,7 +42,8 @@ Gerencia a biblioteca de séries e animes e dispara downloads.
 - **Arquivo**: `docker-compose.sonarr.yml`
 - **Porta**: 8989 → http://localhost:8989
 - **Config**: `/home/diego/sonarr/config`
-- **Bibliotecas**: `/mnt/media/{series,anime,downloads}` (as mesmas do Radarr)
+- **Bibliotecas**: `/mnt/media` montado em `/data`, como no Radarr; pastas raiz
+  `/data/series` e `/data/anime`
 
 ```
 mkdir -p /home/diego/sonarr/config
@@ -142,8 +149,8 @@ docker compose -f docker-compose.seerr.yml down
 No assistente inicial, usar as URLs internas da `arr-network`:
 
 - Jellyfin: `http://jellyfin:8096`
-- Radarr: `http://radarr:7878`, pasta raiz `/movies`
-- Sonarr: `http://sonarr:8989`, pastas raiz `/series` e `/anime`
+- Radarr: `http://radarr:7878`, pasta raiz `/data/movies`
+- Sonarr: `http://sonarr:8989`, pastas raiz `/data/series` e `/data/anime`
 
 As chaves de API ficam em Configurações → Geral de cada serviço.
 
@@ -209,7 +216,7 @@ Baixa legendas automaticamente para o que entra no Radarr e no Sonarr.
 - **Arquivo**: `docker-compose.bazarr.yml`
 - **Porta**: 6767 → http://localhost:6767
 - **Config**: `/home/diego/bazarr/config`
-- **Bibliotecas**: `/movies`, `/series` e `/anime`, nos mesmos caminhos que o
+- **Bibliotecas**: `/mnt/media` montado em `/data`, nos mesmos caminhos que o
   Radarr e o Sonarr veem; por isso não precisa de mapeamento de caminhos.
 - **Imagem `development` (beta)**: a 1.6.2 estável não busca no Legendas.net
   (400 em toda busca desde a mudança da API deles, bazarr#3722). Voltar para

@@ -12,9 +12,6 @@ services:
     volumes:
       - /home/diego/bazarr/config:/config
       - /mnt/media:/data
-      - /mnt/media/movies:/movies
-      - /mnt/media/series:/series
-      - /mnt/media/anime:/anime
     ports:
       - 6767:6767
     restart: unless-stopped
