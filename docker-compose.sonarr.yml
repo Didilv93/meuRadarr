@@ -11,9 +11,6 @@ services:
     volumes:
       - /home/diego/sonarr/config:/config
       - /mnt/media:/data
-      - /mnt/media/series:/series
-      - /mnt/media/anime:/anime
-      - /mnt/media/downloads:/downloads
     ports:
       - 8989:8989
     restart: unless-stopped
